@@ -1,0 +1,14 @@
+FROM redis:7-alpine
+
+# Persistent storage
+VOLUME /data
+
+# Default Redis config for production
+RUN echo "maxmemory 256mb" > /usr/local/etc/redis/redis.conf && \
+    echo "maxmemory-policy allkeys-lru" >> /usr/local/etc/redis/redis.conf && \
+    echo "appendonly yes" >> /usr/local/etc/redis/redis.conf && \
+    echo "save 60 1000" >> /usr/local/etc/redis/redis.conf
+
+EXPOSE 6379
+
+CMD ["redis-server", "/usr/local/etc/redis/redis.conf"]
